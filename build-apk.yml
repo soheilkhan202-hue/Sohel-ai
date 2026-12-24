@@ -1,5 +1,16 @@
+      - name: Build APK
+        run: |
+          curl -L https://services.gradle.org/distributions/gradle-9.3.1-bin.zip -o gradle.zip
+          unzip -q gradle.zip -d "$RUNNER_TEMP"
+          SETTINGS_FILE=$(find android-project -name settings.gradle.kts -o -name settings.gradle | head -n 1)
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "Android settings file not found"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$SETTINGS_FILE")
+          cd "$PROJECT_DIR"
+          "$RUNNER_TEMP/gradle-9.3.1/bin/gradle" assembleDebug
 
-name: Build Sohail AI APK
 
 on:
   workflow_dispatch:
